@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>المنيو</title>
+  <meta name="description" content="منيو رقمي — اطلب على واتساب في ثواني">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="demoBanner" class="demo-banner" hidden>ده منيو تجريبي — جرّب تضيف أكل وتبعت الأوردر 👇</div>
+
+  <header class="hero" id="hero">
+    <div class="hero-logo" id="logo"></div>
+    <h1 id="name"></h1>
+    <p class="tagline" id="tagline"></p>
+    <div class="chips" id="chips"></div>
+  </header>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24-1.4 1.4-4.24-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+      <input id="search" type="search" placeholder="دوّر على أكلة…" autocomplete="off">
+    </label>
+    <nav class="tabs" id="tabs" aria-label="الأقسام"></nav>
+  </div>
+
+  <main id="menu" class="menu"></main>
+
+  <p class="empty" id="empty" hidden>مفيش نتايج للبحث ده</p>
+
+  <footer class="foot" id="foot"></footer>
+
+  <button class="cart-bar" id="cartBar" hidden>
+    <span class="cart-count" id="cartCount">0</span>
+    <span>شوف الطلب</span>
+    <span class="cart-total" id="cartTotal"></span>
+  </button>
+
+  <dialog class="sheet" id="sheet">
+    <form method="dialog" class="sheet-inner" id="orderForm" novalidate>
+      <div class="sheet-head">
+        <h2>طلبك</h2>
+        <button type="button" class="icon-btn" id="closeSheet" aria-label="إغلاق">✕</button>
+      </div>
+
+      <ul class="lines" id="lines"></ul>
+
+      <fieldset class="types" id="types">
+        <legend>نوع الطلب</legend>
+        <label><input type="radio" name="type" value="delivery" checked> دليفري</label>
+        <label><input type="radio" name="type" value="pickup"> تيك أواي</label>
+        <label><input type="radio" name="type" value="dinein"> في المطعم</label>
+      </fieldset>
+
+      <div class="fields">
+        <label class="f" data-for="name">الاسم<input name="name" autocomplete="name" required></label>
+        <label class="f" data-for="phone">رقم الموبايل<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label class="f" data-for="address">العنوان<textarea name="address" rows="2" autocomplete="street-address"></textarea></label>
+        <label class="f" data-for="table" hidden>رقم الترابيزة<input name="table" inputmode="numeric"></label>
+        <label class="f">ملاحظات<textarea name="notes" rows="2" placeholder="مثلًا: من غير بصل"></textarea></label>
+      </div>
+
+      <div class="summary">
+        <div><span>الحساب</span><span id="subTotal"></span></div>
+        <div id="feeRow"><span>التوصيل</span><span id="fee"></span></div>
+        <div class="grand"><span>الإجمالي</span><span id="grand"></span></div>
+      </div>
+
+      <p class="form-error" id="formError" hidden></p>
+
+      <button type="button" class="send" id="send">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        ابعت الطلب على واتساب
+      </button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

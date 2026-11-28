@@ -1,0 +1,71 @@
+{
+  "name": "مطعم البيت",
+  "nameEn": "Al Beit Restaurant",
+  "tagline": "أكل بيتي على أصوله",
+  "logo": "🍲",
+  "accent": "#C2410C",
+  "currency": "ج.م",
+  "whatsapp": "",
+  "hours": "يوميًا من 12 الظهر لـ 2 بالليل",
+  "area": "القاهرة",
+  "deliveryFee": 25,
+  "demo": true,
+  "poweredBy": { "label": "", "url": "" },
+  "categories": [
+    {
+      "id": "grill",
+      "name": "مشويات",
+      "items": [
+        { "id": "g1", "name": "نص فرخة مشوية", "en": "Half Grilled Chicken", "desc": "متبلة بالتوابل البلدي، مع رز وسلطة وعيش", "price": 185, "emoji": "🍗", "tag": "الأكثر طلبًا" },
+        { "id": "g2", "name": "كفتة مشوية ربع كيلو", "en": "Grilled Kofta 250g", "desc": "على الفحم، مع طحينة وسلطة بلدي", "price": 210, "emoji": "🍢" },
+        { "id": "g3", "name": "طبق مشكل مشويات", "en": "Mixed Grill Platter", "desc": "كفتة وطرب وشيش طاووق، يكفي فردين", "price": 390, "emoji": "🥩", "tag": "عرض" },
+        { "id": "g4", "name": "شيش طاووق", "en": "Shish Tawook", "desc": "صدور فراخ متبلة بالزبادي والليمون", "price": 175, "emoji": "🍡" }
+      ]
+    },
+    {
+      "id": "sandwiches",
+      "name": "سندوتشات",
+      "items": [
+        { "id": "s1", "name": "شاورما فراخ", "en": "Chicken Shawarma", "desc": "عيش سوري، ثومية ومخلل", "price": 95, "emoji": "🌯", "tag": "الأكثر طلبًا" },
+        { "id": "s2", "name": "شاورما لحمة", "en": "Beef Shawarma", "desc": "طحينة وبصل وبقدونس", "price": 120, "emoji": "🌯" },
+        { "id": "s3", "name": "برجر كلاسيك", "en": "Classic Burger", "desc": "150 جرام لحمة بلدي، جبنة شيدر", "price": 140, "emoji": "🍔" },
+        { "id": "s4", "name": "سندوتش فول وطعمية", "en": "Foul & Taameya", "desc": "عيش بلدي طازة", "price": 25, "emoji": "🥙" }
+      ]
+    },
+    {
+      "id": "koshary",
+      "name": "كشري ومكرونة",
+      "items": [
+        { "id": "k1", "name": "كشري وسط", "en": "Koshary (M)", "desc": "صلصة ودقة وتقلية زيادة", "price": 60, "emoji": "🍛" },
+        { "id": "k2", "name": "كشري كبير", "en": "Koshary (L)", "desc": "علبة كبيرة تشبع", "price": 85, "emoji": "🍛" },
+        { "id": "k3", "name": "مكرونة بشاميل", "en": "Macarona Béchamel", "desc": "صينية فرن بالحم المفروم", "price": 110, "emoji": "🥘" }
+      ]
+    },
+    {
+      "id": "sides",
+      "name": "سلطات ومقبلات",
+      "items": [
+        { "id": "a1", "name": "سلطة خضرا", "en": "Green Salad", "desc": "", "price": 30, "emoji": "🥗" },
+        { "id": "a2", "name": "بطاطس محمرة", "en": "French Fries", "desc": "مقرمشة مع كاتشب", "price": 45, "emoji": "🍟" },
+        { "id": "a3", "name": "بابا غنوج", "en": "Baba Ghanoush", "desc": "", "price": 40, "emoji": "🍆" }
+      ]
+    },
+    {
+      "id": "desserts",
+      "name": "حلويات",
+      "items": [
+        { "id": "d1", "name": "أم علي", "en": "Om Ali", "desc": "بالمكسرات والقشطة", "price": 75, "emoji": "🥧" },
+        { "id": "d2", "name": "رز بلبن", "en": "Rice Pudding", "desc": "", "price": 45, "emoji": "🍮" }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "مشروبات",
+      "items": [
+        { "id": "r1", "name": "عصير ليمون نعناع", "en": "Lemon Mint", "desc": "", "price": 40, "emoji": "🍋" },
+        { "id": "r2", "name": "كانز", "en": "Soft Drink", "desc": "", "price": 25, "emoji": "🥤" },
+        { "id": "r3", "name": "مياه صغيرة", "en": "Water", "desc": "", "price": 10, "emoji": "💧" }
+      ]
+    }
+  ]
+}

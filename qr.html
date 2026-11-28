@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كارت QR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --accent: #C2410C; --ink: #1C1917; --muted: #78716C; --bg: #F5F5F4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Cairo", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+    .controls { max-width: 420px; margin: 24px auto 0; padding: 0 16px; display: flex; gap: 8px; align-items: end; }
+    .controls label { flex: 1; display: grid; gap: 4px; font-weight: 700; font-size: .9rem; }
+    .controls input { font: inherit; padding: 10px 12px; border: 1px solid #D6D3D1; border-radius: 10px; }
+    .controls button { font: inherit; font-weight: 700; border: 0; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; cursor: pointer; }
+    .card {
+      width: min(360px, calc(100% - 32px));
+      margin: 20px auto 32px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      border-top: 10px solid var(--accent);
+      box-shadow: 0 6px 24px rgb(0 0 0 / .08);
+    }
+    .logo { font-size: 2.4rem; }
+    h1 { margin: 4px 0 0; font-size: 1.5rem; font-weight: 800; }
+    .cta { margin: 6px 0 16px; font-weight: 700; color: var(--accent); font-size: 1.1rem; }
+    #qr { display: grid; place-items: center; }
+    #qr img, #qr canvas { width: 220px !important; height: 220px !important; }
+    .table { margin-top: 14px; font-weight: 800; font-size: 1.2rem; }
+    .hint { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+    .url { direction: ltr; color: var(--muted); font-size: .7rem; word-break: break-all; margin-top: 10px; }
+    @media print {
+      body { background: #fff; }
+      .controls { display: none; }
+      .card { box-shadow: none; margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <label>رقم الترابيزة (اختياري)<input id="tableInput" inputmode="numeric" placeholder="مثلًا 5"></label>
+    <button id="print">اطبع</button>
+  </div>
+
+  <div class="card">
+    <div class="logo" id="logo">🍽️</div>
+    <h1 id="name">المنيو</h1>
+    <p class="cta">امسح الكود واطلب من موبايلك 📱</p>
+    <div id="qr"></div>
+    <div class="table" id="tableLabel" hidden></div>
+    <p class="hint">الطلب بيوصل للمطعم على واتساب على طول</p>
+    <div class="url" id="url"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    (async () => {
+      const params = new URLSearchParams(location.search);
+      const slug = (params.get("r") || "demo").toLowerCase().replace(/[^a-z0-9-]/g, "") || "demo";
+      const base = new URL("./", location.href);
+      const input = document.getElementById("tableInput");
+      input.value = (params.get("table") || "").replace(/[^0-9]/g, "");
+
+      try {
+        const m = await (await fetch(`menus/${slug}.json`, { cache: "no-cache" })).json();
+        document.title = `كارت QR | ${m.name}`;
+        document.getElementById("name").textContent = m.name;
+        document.getElementById("logo").textContent = m.logo || "🍽️";
+        document.documentElement.style.setProperty("--accent", m.accent || "#C2410C");
+      } catch { /* keep defaults */ }
+
+      const qr = new QRCode(document.getElementById("qr"), { width: 440, height: 440, correctLevel: QRCode.CorrectLevel.M });
+
+      function draw() {
+        const table = input.value.replace(/[^0-9]/g, "");
+        const url = new URL(base);
+        url.searchParams.set("r", slug);
+        if (table) url.searchParams.set("table", table);
+        qr.clear();
+        qr.makeCode(url.href);
+        document.getElementById("url").textContent = url.href;
+        const label = document.getElementById("tableLabel");
+        label.hidden = !table;
+        label.textContent = `ترابيزة ${table}`;
+      }
+      input.addEventListener("input", draw);
+      document.getElementById("print").addEventListener("click", () => window.print());
+      draw();
+    })();
+  </script>
+</body>
+</html>
