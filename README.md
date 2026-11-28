@@ -1,6 +1,8 @@
-# qr-menu
+﻿# qr-menu
 
 A simple Arabic QR menu for restaurants. Customers scan, browse, add to cart, and send the order to the restaurant on WhatsApp — no app, no backend.
+
+Live: https://qr-menu.egypt-food-map.workers.dev
 
 ## Links
 
@@ -17,7 +19,7 @@ A simple Arabic QR menu for restaurants. Customers scan, browse, add to cart, an
 5. Commit, push, and redeploy:
 
 ```
-npx wrangler pages deploy . --project-name qr-menu
+npx wrangler deploy
 ```
 
 ## Run locally
